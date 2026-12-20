@@ -2,8 +2,6 @@
 
 ![Throttle in Broadway ASCII lettering](docs/images/throttle-broadway-clean.png)
 
-[View the ASCII art as text](docs/images/throttle-ascii.txt)
-
 **A Windows x64 launcher for Apple silicon, and a lab for building a native CPU translator.** These are two separate execution paths. The regular launcher runs trusted Windows programs through Wine and Rosetta, with DXMT for Direct3D 11. The experimental path translates or interprets a small set of x64 programs on ARM64 without Rosetta.
 
 The clearest native result so far is a tiny Windows editor. Its x64 code opened a Win32 window, handled a paint message, changed the text and saved it. On two runs, macOS independently identified the live process as ARM64 and read back exactly `Throttle editor ready`. [How the bridge works](cpu/gui-fixture/NATIVE-BRIDGE.md) · [First run](qa/gui/ft-x64.json) · [Repeat run](qa/gui/ft-x64-repeat.json)
