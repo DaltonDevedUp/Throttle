@@ -1,0 +1,165 @@
+{
+  "utc": "2026-12-20T20:02:39.468001+00:00",
+  "scope": "Owned pinned i386 PE executed via native Darwin hosted interpreter and POSIX shim. No ordinary Wine loading, WoW64, Steam, or performance claim.",
+  "guests": [
+    {
+      "file": "file-add7",
+      "sha256": "d75c7478a045a70af16de090f0de67928d96ea04cc66407c4547e07580b6100c",
+      "format": "PE32/i386",
+      "entry_va": "0x401000",
+      "entry_bytes_hex": "6a0068800000006a036a006a00680000",
+      "imports": {
+        "kernel32.dll": [
+          "CloseHandle",
+          "CreateFileA",
+          "ExitProcess",
+          "ReadFile",
+          "WriteFile"
+        ]
+      }
+    },
+    {
+      "file": "file-add7-c",
+      "sha256": "a16365c899bfe3ffb0248eab927e2fa856472f331922420be6716dd046b066fb",
+      "format": "PE32/i386",
+      "entry_va": "0x401000",
+      "entry_bytes_hex": "57565383ec1c31db895c2418c7442414",
+      "imports": {
+        "kernel32.dll": [
+          "CloseHandle",
+          "CreateFileA",
+          "ExitProcess",
+          "ReadFile",
+          "WriteFile"
+        ]
+      }
+    }
+  ],
+  "rebuild": "Both independently rebuilt byte-identical: assembler+linker for .S; GCC for .c",
+  "baseline": {
+    "arch": "arm64",
+    "result": "PASS  36864 native comparisons, 4096 bridge comparisons, 26 rejected inputs, 139 execution checks"
+  },
+  "cases": [
+    {
+      "guest": "file-add7",
+      "input_hex": "c4d3d305",
+      "expected_if_executed": "cbd3d305",
+      "output_hex": "cbd3d305",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41876,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7",
+      "input_hex": "768b134c",
+      "expected_if_executed": "7d8b134c",
+      "output_hex": "7d8b134c",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41883,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7",
+      "input_hex": "ffffffff",
+      "expected_if_executed": "06000000",
+      "output_hex": "06000000",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41888,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7-c",
+      "input_hex": "c4d3d305",
+      "expected_if_executed": "cbd3d305",
+      "output_hex": "cbd3d305",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41893,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7-c",
+      "input_hex": "768b134c",
+      "expected_if_executed": "7d8b134c",
+      "output_hex": "7d8b134c",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41899,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7-c",
+      "input_hex": "ffffffff",
+      "expected_if_executed": "06000000",
+      "output_hex": "06000000",
+      "engine_enabled": true,
+      "host_exit": 0,
+      "live_observation": {
+        "pid": 41905,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7",
+      "input_hex": "c4d3d305",
+      "expected_if_executed": "cbd3d305",
+      "output_hex": null,
+      "engine_enabled": false,
+      "host_exit": 78,
+      "live_observation": {
+        "pid": 41911,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    },
+    {
+      "guest": "file-add7-c",
+      "input_hex": "c4d3d305",
+      "expected_if_executed": "cbd3d305",
+      "output_hex": null,
+      "engine_enabled": false,
+      "host_exit": 78,
+      "live_observation": {
+        "pid": 41916,
+        "parent_pid": 41854,
+        "process": "Python",
+        "cputype": "0x0100000c",
+        "observer": "external ps direct-child check + sysctl.proc_cputype"
+      }
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "ARM64 Wine launches the ARM64 host; that host interprets embedded, hash-pinned i386 PE guest code. No direct WoW64 PE32 launch.",
+  "wine_loader": "Mach-O arm64",
+  "host_pe_machine": "0xaa64",
+  "host_pe_format": "PE32+",
+  "apis": [
+    "CreateFileA",
+    "ReadFile",
+    "WriteFile",
+    "CloseHandle",
+    "ExitProcess"
+  ],
+  "isolated_test_prefix": true,
+  "known_warning": "Minimal test prefix lacks wineboot.exe; the ARM64 host still ran and all file/exit oracles passed.",
+  "results": {
+    "file-add7": {
+      "roundtrips": [
+        {
+          "input": 0,
+          "output": 7,
+          "exit": 0
+        },
+        {
+          "input": 4294967295,
+          "output": 6,
+          "exit": 0
+        },
+        {
+          "input": 2161125891,
+          "output": 2161125898,
+          "exit": 0
+        }
+      ],
+      "missing": {
+        "output": null,
+        "exit": 1
+      }
+    },
+    "file-add7-c": {
+      "roundtrips": [
+        {
+          "input": 0,
+          "output": 7,
+          "exit": 0
+        },
+        {
+          "input": 4294967295,
+          "output": 6,
+          "exit": 0
+        },
+        {
+          "input": 2161125891,
+          "output": 2161125898,
+          "exit": 0
+        }
+      ],
+      "missing": {
+        "output": null,
+        "exit": 1
+      }
+    }
+  }
+}

@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
+PINS={'file-add7':'d75c7478a045a70af16de090f0de67928d96ea04cc66407c4547e07580b6100c',
+          'file-add7-c':'a16365c899bfe3ffb0248eab927e2fa856472f331922420be6716dd046b066fb'}
 PE = HERE.parent / 'i386-fixture/file-add7.exe'
 CORE = HERE.parent / 'i386-core'
 BASE, N, STACK = 0x400000, 0x100000, 0x4ff000
@@ -18,7 +20,7 @@ U = C.c_uint32
 class CPU(C.Structure):
     _fields_ = [('r', U*8), ('eip', U), ('eflags', U), ('mem', C.POINTER(C.c_uint8)), ('base', U), ('size', U)]
 
-def prove(step, image, folder, expect):
+def prove(step, image, folder, expect, mapped=False):
     buf = bytearray(N)
     backing = (C.c_uint8*N).from_buffer(buf)
     cpu = CPU(mem=backing, base=BASE, size=N, eflags=2)
@@ -61,6 +63,7 @@ def prove(step, image, folder, expect):
         trap=0x70000000+4*i; traps[trap]=name; store(BASE+iat+4*i,trap)
     check(set(traps.values())==set(API),'missing imports')
     cpu.eip=BASE+u32(opt+16); cpu.r[4]=STACK
+    if mapped: return buf[:N//2], cpu.eip, code, traps
     files={}; trace=[]
     try:
         for count in range(4096):
@@ -103,16 +106,14 @@ def main():
     ap.add_argument('--run-dir',type=Path,help='fresh private directory containing only throttle-in.bin')
     ap.add_argument('--wait',action='store_true',help='hold until newline on stdin')
     ap.add_argument('--no-engine',action='store_true',help='negative control: do not step guest')
-    pins={'file-add7':'d75c7478a045a70af16de090f0de67928d96ea04cc66407c4547e07580b6100c',
-          'file-add7-c':'a16365c899bfe3ffb0248eab927e2fa856472f331922420be6716dd046b066fb'}
-    ap.add_argument('--fixture',choices=list(pins),default='file-add7')
+    ap.add_argument('--fixture',choices=list(PINS),default='file-add7')
     args=ap.parse_args()
     if (args.wait or args.no_engine) and not args.run_dir: ap.error('--run-dir required')
     if args.run_dir and args.stdin: ap.error('--stdin incompatible with --run-dir')
     if platform.machine()!='arm64' or platform.system()!='Darwin':
         raise SystemExit('native Darwin arm64 process required')
     image=PE.with_name(args.fixture+'.exe').read_bytes()
-    if hashlib.sha256(image).hexdigest()!=pins[args.fixture]:
+    if hashlib.sha256(image).hexdigest()!=PINS[args.fixture]:
         raise SystemExit('not the pinned file-add7 fixture')
     with tempfile.TemporaryDirectory(prefix='throttle-i386-') as t:
         folder=Path(t); lib=folder/'i386.dylib'
