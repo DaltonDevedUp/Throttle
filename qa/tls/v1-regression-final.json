@@ -1,0 +1,70 @@
+{
+  "mode": "positive",
+  "pass_test": true,
+  "pid": 19473,
+  "fixture": {
+    "sha256": "49d8a14b60df718f0371d65724ef7ef0e148b254cf5c32bde9546e4ceaacb179",
+    "machine": "0x8664",
+    "base": 5368709120,
+    "tls_rva": 8192,
+    "callback_rvas": [
+      4096
+    ],
+    "entry_rva": 4116
+  },
+  "loader_sha": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "prefix": "/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-tls-verifier-2kk4zzj2/prefix",
+  "dll_sha": {
+    "ntdll": "5ff1edcfa5d2d1b4d43d1cc0286c3d877949cd452bb8f4ff6920d9807b0a151b",
+    "kernelbase": "a09f5f50892e7a672b79e2df9756ce090f3a1e43c77d401b16c8f1a1bc512e26",
+    "kernel32": "fef9dd38c51f39d46c55997ecbe4363d04529727798ceef388ef530da9644256",
+    "apisetschema": "678533718e811293367b8d82374d7dee3673cdf25f179e06d0152011425d0d19",
+    "xtajit64": "711656f46017501a325eb4e799b83587c3236e6d9978ebb0e0e1e993ecbef46c"
+  },
+  "sidecar_sha": "1a8985b2c53193f6d54b6687f00494329978efbe50eab5fdd9a40795a9d6a10f",
+  "dispatch_rvas": [
+    4096,
+    4116
+  ],
+  "callback_returns": [
+    [
+      1,
+      11
+    ]
+  ],
+  "host": {
+    "macos_pid": 19473,
+    "parent_pid": 19471,
+    "macos_process": "tls-check.exe [19473]",
+    "ps_executable_name": "tls-check.exe",
+    "code_type": "ARM64",
+    "target_type": "live task",
+    "os_version": "macOS 27.4 (26D5036g)",
+    "captured_at": "2026-12-20 12:47:34.653 -0600",
+    "waiting_in_win32_read": true,
+    "throttle_mappings": [],
+    "xtajit_mappings": [
+      "0x100f2c000 -        0x100f35757 +xtajit64.so (0) <6768DAFE-E6BA-3C87-A91A-53C9A4126D35> /Users/*/Documents/*/xtajit64.so"
+    ],
+    "method": "macOS ps verifies direct child; macOS sample on that child only, while the input pipe is open"
+  },
+  "sample_errors": [],
+  "input": "343b60f76ac4fb0d",
+  "expected": "6043959670b3f4f6",
+  "output": "6043959670b3f4f6",
+  "exit": 73,
+  "diagnostics": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:trace:loaddll:build_module Loaded L\"Z:\\\\Users\\\\dzkshome\\\\Documents\\\\Codex\\\\2026-12-19\\\\create-me-a-high-performance-translation\\\\cpu\\\\tls-fixture\\\\tls-check.exe\" at 0000000140000000: native",
+    "0024:trace:loaddll:build_ntdll_module Loaded L\"C:\\\\windows\\\\system32\\\\ntdll.dll\" at 00006FFFFF960000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\xtajit64.dll\" at 00006FFFFF870000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\kernelbase.dll\" at 00006FFFFEC50000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\kernel32.dll\" at 00006FFFFF530000: builtin",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=0000000140001000 guestSP=000001000041F500 LR=00006FFFFFA4975C primary=0000000140000000",
+    "[throttle-ec] verified live primary fixture bytes, entry 0x140001000, private guest stack; enter JIT VM",
+    "0024:err:xtajit:ec_run owned callback returned to Wine, reason=1 marker=11",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=0000000140001014 guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000",
+    "[throttle-ec] verified live primary fixture bytes, entry 0x140001014, private guest stack; enter JIT VM",
+    "[throttle-gate2] guest ExitProcess(73), 6 ARM64 JIT ALU calls"
+  ]
+}

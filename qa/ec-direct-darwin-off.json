@@ -1,0 +1,17 @@
+{
+  "mode": "no-module",
+  "oracle_pass": true,
+  "loader": "~/Documents/Codex/2026-12-19/create-me-a-high-performance-translation/.runtime/ec-darwin-r1/build/loader/wine",
+  "loader_sha256": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "loader_arch": "arm64",
+  "prefix": "/private/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-ec-qa-ou5z5vl1/prefix",
+  "fixture_sha256": "4eb49bce4c89a75aa25beadba3b15ba51e0f0cd218eb3b9758789d2dcdc36951",
+  "host_observation": null,
+  "observation_error": null,
+  "input_hex": "9def4d235ba901e7",
+  "expected_hex": "43aeb436f549b1e9",
+  "observed_hex": "",
+  "exit": 53,
+  "stderr": "wine: failed to start L\"C:\\\\windows\\\\system32\\\\wineboot.exe\": c0000135\n0024:err:environ:run_wineboot failed to start wineboot c0000135\nwine: failed to load start.exe: c0000135\n",
+  "scope": "Functional I/O control only. Match PID and confirm translator execution independently."
+}

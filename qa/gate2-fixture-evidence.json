@@ -1,0 +1,56 @@
+{
+  "status": "narrow fixture checks passed",
+  "fixture": {
+    "sha256": "4eb49bce4c89a75aa25beadba3b15ba51e0f0cd218eb3b9758789d2dcdc36951",
+    "size": 6852,
+    "machine": "0x8664",
+    "format": "PE32+",
+    "subsystem": "Windows console",
+    "section_alignment": "0x1000",
+    "file_alignment": "0x200",
+    "entry_rva": "0x1000",
+    "entry_file_offset": "0x400",
+    "entry_section": ".text",
+    "entry_first_16_bytes": "56534883ec58b9f6ffffff488b354640",
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile"
+      ]
+    },
+    "import_name_file_offsets": {
+      "kernel32.dll!ExitProcess": 3194,
+      "kernel32.dll!GetStdHandle": 3208,
+      "kernel32.dll!ReadFile": 3224,
+      "kernel32.dll!WriteFile": 3236
+    }
+  },
+  "host_evidence": {
+    "macos_pid": 82612,
+    "parent_pid": 82611,
+    "macos_process": "wine [82612]",
+    "ps_executable_name": "throttle-gate2-host.exe",
+    "code_type": "ARM64",
+    "target_type": "live task",
+    "os_version": "macOS 27.4 (26D5036g)",
+    "captured_at": "2026-12-20 12:18:07.361 -0600",
+    "waiting_in_win32_read": true,
+    "throttle_mappings": [
+      "0x100564000 -        0x10056cef7 +throttlegate.so (0) <EAE95398-F5D3-38CF-9C23-642D224B18CF> /Users/*/Documents/*/throttlegate.so"
+    ],
+    "method": "macOS ps verifies direct child; macOS sample on that child only, while the input pipe is open"
+  },
+  "loader_receipt": "[throttle-gate2] mapped AMD64 PE at guest VA 0x140000000, entry RVA 0x1000, 5 sections; project ARM64 JIT enabled",
+  "verified_executions": 37,
+  "random_executions": 32,
+  "short_read_exit": 75,
+  "disabled_translator_exit": 83,
+  "decoded_code_counterfactual": {
+    "only_change": "x64 multiplication immediate 37 -> 41",
+    "fixture_sha256": "25c0a34401d2e324acc54f83dca01d1f843b09fa22bd1c8cfef9707afcb23668",
+    "verified": true
+  },
+  "scope": "Frozen x64 test PE only. Does not establish Wine\u2019s standard x64 emulation interface or general Win64 coverage."
+}

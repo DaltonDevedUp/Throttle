@@ -1,0 +1,1 @@
+{"name":"throttle-editor-smoke","displayName":"Throttle Editor Smoke Test","publisher":"throttle-test","version":"0.0.1","engines":{"vscode":"^1.80.0"},"extensionKind":["ui"],"main":"./index.cjs","activationEvents":["onStartupFinished"],"description":"Isolated edit/save/read-back probe. Only operates on its own two test files."}

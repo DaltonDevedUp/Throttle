@@ -1,0 +1,36 @@
+{
+  "mode": "off",
+  "pass_test": true,
+  "pid": 18271,
+  "fixture": {
+    "sha256": "2eb63606a3d48ec54035316130c43adb58528e70129507195e0984ed49db450b",
+    "machine": "0x8664",
+    "base": 6442450944,
+    "tls_rva": 16384,
+    "callback_rvas": [
+      8192,
+      8212
+    ],
+    "entry_rva": 8243
+  },
+  "loader_sha": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "prefix": "/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-tls-verifier-nez7xmlc/prefix",
+  "dll_sha": {
+    "ntdll": "5ff1edcfa5d2d1b4d43d1cc0286c3d877949cd452bb8f4ff6920d9807b0a151b",
+    "kernelbase": "a09f5f50892e7a672b79e2df9756ce090f3a1e43c77d401b16c8f1a1bc512e26",
+    "kernel32": "fef9dd38c51f39d46c55997ecbe4363d04529727798ceef388ef530da9644256",
+    "apisetschema": "678533718e811293367b8d82374d7dee3673cdf25f179e06d0152011425d0d19",
+    "xtajit64": "e04400c1b2a0656c42402ef4d08a34fd125be75f054e9ea58adceeb86cc7d67d"
+  },
+  "sidecar_sha": "8e6ea4d3ffb0eb4b4f9e2f3c02249fbab94dbeec31764dd8f7d535a3d56bc7fd",
+  "dispatch_rvas": [],
+  "host": null,
+  "sample_errors": [],
+  "input": "fa05457368b584ee",
+  "expected": "",
+  "output": "",
+  "exit": 53,
+  "diagnostics": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135"
+  ]
+}

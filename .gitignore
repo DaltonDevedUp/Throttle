@@ -1,0 +1,7 @@
+.runtime/
+.prefixes/
+throttle
+bench/*.exe
+.DS_Store
+Throttle.app/
+throttle-cpu

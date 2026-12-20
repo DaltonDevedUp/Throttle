@@ -1,0 +1,33 @@
+{
+  "macos_pid": 79362,
+  "parent_pid": 79361,
+  "macos_process": "wine [79362]",
+  "ps_executable_name": "throttle-postinit.exe",
+  "code_type": "ARM64",
+  "target_type": "live task",
+  "os_version": "macOS 27.4 (26D5036g)",
+  "captured_at": "2026-12-20 12:14:27.457 -0600",
+  "waiting_in_win32_read": true,
+  "throttle_mappings": [
+    "0x102d30000 -        0x102d36287 +throttlepost.so (0) <CF74BA38-6064-3192-9972-930D4ADDCA9D> /Users/*/Documents/*/throttlepost.so"
+  ],
+  "method": "macOS ps verifies direct child; macOS sample on that child only, while the input pipe is open",
+  "missing_translator_exit": 83,
+  "missing_translator_output_bytes": 0,
+  "disabled_bridge_exit": 81,
+  "disabled_bridge_output_bytes": 0,
+  "test": "test-owned-ARM64-Win32-process-calls-custom-x64-motion-translator",
+  "checks": 1028,
+  "randomized": 1024,
+  "exit": 73,
+  "observation_after_verified_result": 100,
+  "output_bytes": 8224,
+  "first_random_challenge": [
+    "0xab0cadbb9b4db40f",
+    "0x32c37d7c7bb1341f",
+    "0xf89ba051eb9b7dcc",
+    "0x0"
+  ],
+  "first_random_response": "0fb44d9bbbad0cab",
+  "scope": "Single built-in x64 motion workload. Not an x64 Windows PE loader or arbitrary application support."
+}

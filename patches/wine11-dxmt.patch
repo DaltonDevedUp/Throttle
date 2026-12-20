@@ -1,0 +1,93 @@
+--- dlls/winemac.drv/macdrv.h.orig	2026-12-19 23:50:56
++++ dlls/winemac.drv/macdrv.h	2026-12-19 23:52:15
+@@ -179,6 +179,7 @@
+     HWND                hwnd;                   /* hwnd that this private data belongs to */
+     macdrv_window       cocoa_window;
+     macdrv_view         client_view;
++    macdrv_view         dxmt_view; /* DXMT 0.81 expects its NSView at offset 24. */
+     struct window_rects rects;                  /* window rects in monitor DPI, relative to parent client area */
+     int                 pixel_format;           /* pixel format for GL */
+     HANDLE              drag_event;             /* event to signal that Cocoa-driven window dragging has ended */
+@@ -206,8 +207,9 @@
+ 
+ extern struct macdrv_client_surface *macdrv_client_surface_create(HWND hwnd);
+ 
++#define get_win_data wine_get_win_data
+ extern struct macdrv_win_data *get_win_data(HWND hwnd);
+-extern void release_win_data(struct macdrv_win_data *data);
++extern __attribute__((visibility("default"))) void release_win_data(struct macdrv_win_data *data);
+ extern void init_win_context(void);
+ extern macdrv_window macdrv_get_cocoa_window(HWND hwnd, BOOL require_on_screen);
+ extern RGNDATA *get_region_data(HRGN hrgn, HDC hdc_lptodp);
+--- dlls/winemac.drv/macdrv_cocoa.h.orig	2026-12-19 23:50:56
++++ dlls/winemac.drv/macdrv_cocoa.h	2026-12-19 23:50:56
+@@ -524,9 +524,9 @@
+ extern void macdrv_remove_view_opengl_context(macdrv_view v, macdrv_opengl_context c);
+ extern macdrv_metal_device macdrv_create_metal_device(void);
+ extern void macdrv_release_metal_device(macdrv_metal_device d);
+-extern macdrv_metal_view macdrv_view_create_metal_view(macdrv_view v, macdrv_metal_device d);
+-extern macdrv_metal_layer macdrv_view_get_metal_layer(macdrv_metal_view v);
+-extern void macdrv_view_release_metal_view(macdrv_metal_view v);
++extern __attribute__((visibility("default"))) macdrv_metal_view macdrv_view_create_metal_view(macdrv_view v, macdrv_metal_device d);
++extern __attribute__((visibility("default"))) macdrv_metal_layer macdrv_view_get_metal_layer(macdrv_metal_view v);
++extern __attribute__((visibility("default"))) void macdrv_view_release_metal_view(macdrv_metal_view v);
+ extern bool macdrv_get_view_backing_size(macdrv_view v, int backing_size[2]);
+ extern void macdrv_set_view_backing_size(macdrv_view v, const int backing_size[2]);
+ extern uint32_t macdrv_window_background_color(void);
+--- dlls/winemac.drv/window.c.orig	2026-12-19 23:52:15
++++ dlls/winemac.drv/window.c	2026-12-19 23:52:15
+@@ -214,6 +214,34 @@
+     if (data) pthread_mutex_unlock(&win_data_mutex);
+ }
+ 
++
++/* Wine 11 allocates client surfaces on demand. DXMT requests a view
++ * directly, outside the OpenGL/Vulkan client surface lifecycle. */
++static void update_dxmt_view(struct macdrv_win_data *data)
++{
++    RECT rect = data->rects.client;
++    OffsetRect(&rect, -data->rects.visible.left, -data->rects.visible.top);
++    macdrv_set_view_frame(data->dxmt_view, cgrect_from_rect(rect));
++}
++
++__attribute__((visibility("default")))
++struct macdrv_win_data *dxmt_get_win_data(HWND hwnd) __asm__("_get_win_data");
++
++struct macdrv_win_data *dxmt_get_win_data(HWND hwnd)
++{
++    struct macdrv_win_data *data = get_win_data(hwnd);
++    if (data && data->cocoa_window && !data->dxmt_view)
++    {
++        data->dxmt_view = macdrv_create_view(CGRectZero);
++        if (data->dxmt_view)
++        {
++            update_dxmt_view(data);
++            macdrv_set_view_superview(data->dxmt_view, NULL, data->cocoa_window, NULL, NULL);
++            macdrv_set_view_hidden(data->dxmt_view, FALSE);
++        }
++    }
++    return data;
++}
+ 
+ /***********************************************************************
+  *              macdrv_get_cocoa_window
+@@ -514,6 +542,11 @@
+ 
+     TRACE("win %p Cocoa win %p\n", data->hwnd, data->cocoa_window);
+ 
++    if (data->dxmt_view)
++    {
++        macdrv_dispose_view(data->dxmt_view);
++        data->dxmt_view = NULL;
++    }
+     macdrv_destroy_cocoa_window(data->cocoa_window);
+     data->cocoa_window = 0;
+     data->on_screen = FALSE;
+@@ -1598,6 +1631,7 @@
+ 
+     old_rects = data->rects;
+     data->rects = *new_rects;
++    if (data->dxmt_view) update_dxmt_view(data);
+ 
+     TRACE("win %p/%p new_rects %s style %08x flags %08x surface %p\n", hwnd, data->cocoa_window,
+           debugstr_window_rects(new_rects), new_style, swp_flags, surface);

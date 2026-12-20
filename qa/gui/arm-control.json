@@ -1,0 +1,16 @@
+{
+  "arm64_control": true,
+  "native_child": null,
+  "xtajit_sha256": "fe118c807aeba2de33df857ddbc47e16b362b4e96cd79304781032274e5d0cc0",
+  "loader_arch": "arm64",
+  "fixture_sha256": "eebdfc6828de7ff42ffb1c38e68f18c016eaebee85066f35b6f9ca548b873241",
+  "pid": 24898,
+  "exit": null,
+  "entered_gui": false,
+  "output": null,
+  "passed": false,
+  "events": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0034:err:vulkan:vulkan_init_once Wine was built without Vulkan support."
+  ]
+}

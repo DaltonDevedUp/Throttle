@@ -1,0 +1,4 @@
+#include <windows.h>
+#include <stdio.h>
+BOOL CALLBACK cap(HWND h,LPARAM l){wchar_t t[512],c[128];GetWindowTextW(h,t,512);GetClassNameW(h,c,128);if(!wcsstr(t,L"throttle-smoke.txt")||wcscmp(c,L"Chrome_WidgetWin_1")||!IsWindowVisible(h))return TRUE;RECT r;GetClientRect(h,&r);int w=r.right,y=r.bottom;HDC src=GetDC(h),dst=CreateCompatibleDC(src);BITMAPINFO inf={0};inf.bmiHeader.biSize=40;inf.bmiHeader.biWidth=w;inf.bmiHeader.biHeight=-y;inf.bmiHeader.biPlanes=1;inf.bmiHeader.biBitCount=32;void *bits;HBITMAP bmp=CreateDIBSection(src,&inf,DIB_RGB_COLORS,&bits,NULL,0);SelectObject(dst,bmp);if(!PrintWindow(h,dst,3))return FALSE;GdiFlush();FILE*f=fopen("window.ppm","wb");fprintf(f,"P6\n%d %d\n255\n",w,y);for(int i=0;i<w*y;i++){unsigned char*b=(unsigned char*)bits+i*4;fputc(b[2],f);fputc(b[1],f);fputc(b[0],f);}fclose(f);return FALSE;}
+int main(){EnumWindows(cap,0);}

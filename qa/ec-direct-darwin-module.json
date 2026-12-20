@@ -1,0 +1,32 @@
+{
+  "mode": "with-module",
+  "oracle_pass": true,
+  "loader": "~/Documents/Codex/2026-12-19/create-me-a-high-performance-translation/.runtime/ec-darwin-r1/build/loader/wine",
+  "loader_sha256": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "loader_arch": "arm64",
+  "prefix": "/private/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-ec-qa-q6c6069u/prefix",
+  "fixture_sha256": "4eb49bce4c89a75aa25beadba3b15ba51e0f0cd218eb3b9758789d2dcdc36951",
+  "host_observation": {
+    "macos_pid": 3437,
+    "parent_pid": 3434,
+    "macos_process": "wine [3437]",
+    "ps_executable_name": "x64-standard.exe",
+    "code_type": "ARM64",
+    "target_type": "live task",
+    "os_version": "macOS 27.4 (26D5036g)",
+    "captured_at": "2026-12-20 12:28:56.807 -0600",
+    "waiting_in_win32_read": true,
+    "throttle_mappings": [],
+    "xtajit_mappings": [
+      "0x100904000 -        0x10090c17b +xtajit64.so (0) <9DAD6D54-2A6F-3F67-B6B7-C67BBE84F865> /Users/*/Documents/*/xtajit64.so"
+    ],
+    "method": "macOS ps verifies direct child; macOS sample on that child only, while the input pipe is open"
+  },
+  "observation_error": null,
+  "input_hex": "0e4f9a54125c2a63",
+  "expected_hex": "e279c61d71132c01",
+  "observed_hex": "e279c61d71132c01",
+  "exit": 73,
+  "stderr": "wine: failed to start L\"C:\\\\windows\\\\system32\\\\wineboot.exe\": c0000135\n0024:err:environ:run_wineboot failed to start wineboot c0000135\n0024:err:xtajit:ec_run Throttle ExitToX64 x9=0000000140001000 guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000\n[throttle-ec] verified live primary fixture bytes, entry 0x140001000, private guest stack; enter JIT VM\n[throttle-gate2] guest ExitProcess(73), 4 ARM64 JIT ALU calls\n",
+  "scope": "Functional I/O control only. Match PID and confirm translator execution independently."
+}

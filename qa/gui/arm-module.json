@@ -1,0 +1,26 @@
+{
+  "arm64_control": true,
+  "native_child": {
+    "pid": 27152,
+    "parent": 27148,
+    "arch": "arm64",
+    "method": "macOS sysctl.proc_cputype on named direct child",
+    "cputype": "0x100000c"
+  },
+  "xtajit_sha256": "fe118c807aeba2de33df857ddbc47e16b362b4e96cd79304781032274e5d0cc0",
+  "loader_arch": "arm64",
+  "fixture_sha256": "eebdfc6828de7ff42ffb1c38e68f18c016eaebee85066f35b6f9ca548b873241",
+  "pid": 27152,
+  "exit": null,
+  "entered_guest_entry": false,
+  "observed_gui_success": false,
+  "output": null,
+  "passed": false,
+  "events": [
+    "0034:err:vulkan:vulkan_init_once Wine was built without Vulkan support.",
+    "0034:err:ole:StdMarshalImpl_MarshalInterface flags 0x1, load_path 0000000000000000, dll_characteristics 0000000000000000, name 000001000021EAD8, base 000001000021EAE8.",
+    "0034:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002",
+    "0034:err:ole:apartment_get_local_server_stream Failed: 0x80004002",
+    "0024:trace:macdrv:macdrv_SetWindowText 0x10058, L\"Throttle | editor smoke test\""
+  ]
+}

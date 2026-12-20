@@ -1,0 +1,46 @@
+{
+  "mode": "no-sidecar",
+  "pass_test": true,
+  "pid": 19509,
+  "fixture": {
+    "sha256": "ba5673b6a282f91c5f82c3a60b45ed7e588b4329c31f1f19c751ad0144bab509",
+    "machine": "0x8664",
+    "base": 5368709120,
+    "tls_rva": 16384,
+    "callback_rvas": [
+      8192,
+      8212
+    ],
+    "entry_rva": 8243
+  },
+  "loader_sha": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "prefix": "/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-tls-verifier-v0tl81su/prefix",
+  "dll_sha": {
+    "ntdll": "5ff1edcfa5d2d1b4d43d1cc0286c3d877949cd452bb8f4ff6920d9807b0a151b",
+    "kernelbase": "a09f5f50892e7a672b79e2df9756ce090f3a1e43c77d401b16c8f1a1bc512e26",
+    "kernel32": "fef9dd38c51f39d46c55997ecbe4363d04529727798ceef388ef530da9644256",
+    "apisetschema": "678533718e811293367b8d82374d7dee3673cdf25f179e06d0152011425d0d19",
+    "xtajit64": "711656f46017501a325eb4e799b83587c3236e6d9978ebb0e0e1e993ecbef46c"
+  },
+  "sidecar_sha": null,
+  "dispatch_rvas": [
+    8192
+  ],
+  "callback_returns": [],
+  "host": null,
+  "sample_errors": [],
+  "input": "3f6eb357febb8a93",
+  "expected": "",
+  "output": "",
+  "exit": 87,
+  "diagnostics": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:trace:loaddll:build_module Loaded L\"Z:\\\\Users\\\\dzkshome\\\\Documents\\\\Codex\\\\2026-12-19\\\\create-me-a-high-performance-translation\\\\cpu\\\\tls-fixture-v2\\\\tls-check.exe\" at 0000000140000000: native",
+    "0024:trace:loaddll:build_ntdll_module Loaded L\"C:\\\\windows\\\\system32\\\\ntdll.dll\" at 00006FFFFF960000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\xtajit64.dll\" at 00006FFFFF870000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\kernelbase.dll\" at 00006FFFFEC50000: builtin",
+    "0024:trace:loaddll:build_module Loaded L\"C:\\\\windows\\\\system32\\\\kernel32.dll\" at 00006FFFFF530000: builtin",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=0000000140002000 guestSP=000001000041F500 LR=00006FFFFFA4975C primary=0000000140000000",
+    "0024:err:xtajit:ec_run Throttle fixture dispatch stopped, status 0xc0000135"
+  ]
+}

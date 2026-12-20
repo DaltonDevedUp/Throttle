@@ -1,0 +1,36 @@
+{
+  "arm64_control": false,
+  "native_child": {
+    "pid": 28192,
+    "parent": 28189,
+    "arch": "arm64",
+    "method": "macOS sysctl.proc_cputype on named direct child",
+    "cputype": "0x100000c"
+  },
+  "gui_runtime": {
+    "user32.dll": "40b910ce205940c7aaf0953fbe1d660435b369462177ebfa8f9c14a31e0d4c2b",
+    "explorer.exe": "c0ecd1f605bb9f1047b6f2d62dbb5d3e97b55cd2c5e065c4b84df75be1d0811b",
+    "win32u.so": "e39b606401b7bccd5d012bc6d160bdfcf553bda0d9fd08776912dde10d0303b7"
+  },
+  "xtajit_sha256": "fe118c807aeba2de33df857ddbc47e16b362b4e96cd79304781032274e5d0cc0",
+  "loader_arch": "arm64",
+  "fixture_sha256": "bd00996d221f5d65a94c73bd1d5e728f9546ac31b291738218d4c3f9f55c52f5",
+  "pid": 28192,
+  "exit": 0,
+  "entered_guest_entry": true,
+  "observed_gui_success": true,
+  "output": "5468726f74746c6520656469746f72207265616479",
+  "passed": true,
+  "events": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=000000014000124B guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000",
+    "0024:err:xtajit:gui_try_entry Throttle GUI owned x64 editor entered via native ARM64EC; 25 Wine imports verified",
+    "0034:err:vulkan:vulkan_init_once Wine was built without Vulkan support.",
+    "0034:err:ole:StdMarshalImpl_MarshalInterface flags 0x1, load_path 0000000000000000, dll_characteristics 0000000000000000, name 000001000021EAD8, base 000001000021EAE8.",
+    "0034:err:ole:CoMarshalInterface Failed to marshal the interface {6d5140c1-7436-11ce-8034-00aa006009fa}, hr 0x80004002",
+    "0034:err:ole:apartment_get_local_server_stream Failed: 0x80004002",
+    "0024:trace:macdrv:macdrv_SetWindowText 0x10058, L\"Throttle | editor smoke test\"",
+    "0024:err:xtajit:gui_proc Throttle GUI real WM_PAINT dispatch",
+    "0024:err:xtajit:gui_call Throttle GUI real ExitProcess(0), native calls=52 paints=1"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "executable": "Code.exe",
+  "arguments": ["--disable-gpu"]
+}

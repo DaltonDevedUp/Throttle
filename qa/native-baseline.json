@@ -1,0 +1,16 @@
+{
+  "macos_pid": 78628,
+  "parent_pid": 78625,
+  "macos_process": "smoke.exe [78628]",
+  "code_type": "ARM64",
+  "target_type": "live task",
+  "os_version": "macOS 27.4 (26D5036g)",
+  "captured_at": "2026-12-20 12:13:02.629 -0600",
+  "waiting_in_win32_read": true,
+  "throttle_mappings": [],
+  "method": "macOS ps verifies direct child; macOS sample on that child only, while the input pipe is open",
+  "test": "native-arm64-win32-baseline-not-x64-translation",
+  "input_hex": "0xfc9b83184f8e985e",
+  "output_le_hex": "f2a7a00697419d66",
+  "exit": 73
+}

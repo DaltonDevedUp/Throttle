@@ -1,0 +1,41 @@
+{
+  "host_pid": 16265,
+  "exit": 87,
+  "log_directory": ".runtime/vscode-win-test/verification.Jy81KO/attempt._mu16bb8",
+  "missing_dlls_including_importers": [],
+  "loader_status": [],
+  "retained_live_child_for_manual_verification": false,
+  "gui_verified": false,
+  "edit_save_verified": false,
+  "translator_for_editor_verified": false,
+  "custom_translator_callbacks": [
+    "0000000140B9BEF0"
+  ],
+  "custom_translator_rejections": [
+    "0xc00000bb"
+  ],
+  "unresolved_forwarded_exports": [],
+  "editor": "Microsoft Visual Studio Code 1.151.1 Windows x64",
+  "editor_sha256": "687df4b5cb1ba3858099dbeabe15e1b2b564ceae2b9533c59fcc709aa5b6806f",
+  "frozen_fixture_regression": {
+    "oracle_pass": true,
+    "host_arch": "ARM64",
+    "exit": 73
+  },
+  "tls_observation": {
+    "method": "Read PE32+ optional header and IMAGE_TLS_DIRECTORY64; map AddressOfCallBacks VA through PE section table; read null-terminated 64-bit pointer array. Compare to independently captured Wine/Throttle first callback.",
+    "tls_directory_rva": "0xda59bb0",
+    "callbacks_va": "0x14db205c8",
+    "ordered_callback_vas": [
+      "0x140b9bef0",
+      "0x141c9e770",
+      "0x14323fc90",
+      "0x1417d7580",
+      "0x14323fd10",
+      "0x141a96be0",
+      "0x141aede80"
+    ],
+    "main_pe_entry_va": "0x143240c60"
+  },
+  "conclusion": "Stock DLL closure permits handoff to Throttle; first TLS callback is rejected before execution. No VS Code GUI or editing under this translator."
+}

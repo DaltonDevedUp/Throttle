@@ -1,0 +1,13 @@
+--- src/render/direct3d11/SDL_render_d3d11.c.orig	2026-12-20 00:01:11
++++ src/render/direct3d11/SDL_render_d3d11.c	2026-12-20 00:01:11
+@@ -1038,6 +1038,10 @@
+     if (WIN_IsWindows8OrGreater()) {
+         if (data->swapEffect == DXGI_SWAP_EFFECT_FLIP_SEQUENTIAL) {
+             result = IDXGISwapChain1_SetRotation(data->swapChain, data->rotation);
++            // Throttle modification: DXMT 0.81 lacks rotation. Keep the default orientation only.
++            if (result == E_NOTIMPL && data->rotation == DXGI_MODE_ROTATION_IDENTITY) {
++                result = S_OK;
++            }
+             if (FAILED(result)) {
+                 WIN_SetErrorFromHRESULT(SDL_COMPOSE_ERROR("IDXGISwapChain1::SetRotation"), result);
+                 goto done;

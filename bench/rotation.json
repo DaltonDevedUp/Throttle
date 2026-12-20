@@ -1,0 +1,12 @@
+{
+  "stock_rotation_failed": true,
+  "patched_sizes": [
+    "640x360",
+    "800x450"
+  ],
+  "renderer": "direct3d11",
+  "wine_metal": true,
+  "d3d9_loaded": false,
+  "ticks": 2664,
+  "realtics": 169
+}

@@ -1,0 +1,5 @@
+The GUI smoke fixture uses an ARM64-hosted **interpreter** of the x64 integer instructions present in editor.exe. It does not emit native blocks, use production block caching, or establish a performance target. The console JIT remains independent and unchanged. No Rosetta fallback exists in gui_cpu.h.
+
+The embedding supplies bounded little-endian reads/writes and a closed real API dispatcher. Each invocation receives its own registers and valid executable range. The instruction cutoff applies to each invocation; the embedding should bound callback nesting and terminate on any unsupported opcode or invalid address. Tail jumps to an imported routine normalize the caller stack so arguments beyond the fourth remain in the ABI-defined slots.
+
+Standalone tests: cc -Wall -Wextra -Werror gui_cpu_test.c -o /tmp/gui-cpu-test && /tmp/gui-cpu-test. The seven bounded cases test ABI imports, signed comparisons, RIP-relative immediate instructions, rejected out-of-text branches, truncation, stack imbalance and repeated stores. They are not a GUI or performance test.

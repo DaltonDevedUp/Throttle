@@ -1,0 +1,34 @@
+{
+  "fixture": {
+    "sha256": "4eb49bce4c89a75aa25beadba3b15ba51e0f0cd218eb3b9758789d2dcdc36951",
+    "size": 6852,
+    "machine": "0x8664",
+    "format": "PE32+",
+    "subsystem": "Windows console",
+    "section_alignment": "0x1000",
+    "file_alignment": "0x200",
+    "entry_rva": "0x1000",
+    "entry_file_offset": "0x400",
+    "entry_section": ".text",
+    "entry_first_16_bytes": "56534883ec58b9f6ffffff488b354640",
+    "imports": {
+      "kernel32.dll": [
+        "ExitProcess",
+        "GetStdHandle",
+        "ReadFile",
+        "WriteFile"
+      ]
+    },
+    "import_name_file_offsets": {
+      "kernel32.dll!ExitProcess": 3194,
+      "kernel32.dll!GetStdHandle": 3208,
+      "kernel32.dll!ReadFile": 3224,
+      "kernel32.dll!WriteFile": 3236
+    }
+  },
+  "loader_arch": "arm64",
+  "exit": 1,
+  "stdout_hex": "",
+  "stderr": "wine: failed to start L\"C:\\\\windows\\\\system32\\\\wineboot.exe\": c0000135\n0024:err:environ:run_wineboot failed to start wineboot c0000135\n0024:err:virtual:map_image_into_view failed to set 60000020 protection on L\"\\\\??\\\\Z:\\\\Users\\\\dzkshome\\\\Documents\\\\Codex\\\\2026-12-19\\\\create-me-a-high-performance-translation\\\\.runtime\\\\cpu\\\\x64-standard.exe\" section .text, noexec filesystem?\n0024:err:virtual:try_map_free_area mmap() error Cannot allocate memory, range 0x100000000-0x100100000, unix_prot 0x3.\n0024:err:virtual:try_map_free_area mmap() error Cannot allocate memory, range 0x100000000-0x100100000, unix_prot 0x3.\nwine: failed to load ~/Documents/Codex/2026-12-19/create-me-a-high-performance-translation/.runtime/armwine/pe-2556c42d2a249bd3/build/dlls/ntdll/aarch64-windows/ntdll.dll error c00000bb\n",
+  "scope": "This exact isolated native ARM64 Wine build only."
+}

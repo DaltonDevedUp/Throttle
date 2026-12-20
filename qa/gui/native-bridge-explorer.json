@@ -1,0 +1,21 @@
+{
+  "native_child": null,
+  "xtajit_sha256": "7197544a57c6a630b54d463d6352f934f1c76f3b9da8c6c58591c6e8ad38e194",
+  "loader_arch": "arm64",
+  "fixture_sha256": "bd00996d221f5d65a94c73bd1d5e728f9546ac31b291738218d4c3f9f55c52f5",
+  "pid": 24172,
+  "exit": 2,
+  "entered_gui": true,
+  "output": null,
+  "passed": false,
+  "events": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=000000014000124B guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000",
+    "0024:err:xtajit:gui_try_entry Throttle GUI owned x64 editor entered via native ARM64EC; 25 Wine imports verified",
+    "0024:err:win:get_desktop_window failed to start explorer c0000034",
+    "0024:err:vulkan:vulkan_init_once Wine was built without Vulkan support.",
+    "0024:err:winediag:nodrv_CreateWindow Application tried to create a window, but no driver could be loaded.",
+    "0024:err:winediag:nodrv_CreateWindow L\"The explorer process failed to start.\"",
+    "0024:err:xtajit:gui_call Throttle GUI real ExitProcess(2), native calls=9 paints=0"
+  ]
+}

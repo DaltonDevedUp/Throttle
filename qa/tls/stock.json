@@ -1,0 +1,38 @@
+{
+  "mode": "stock",
+  "pass_test": true,
+  "pid": 17066,
+  "fixture": {
+    "sha256": "49d8a14b60df718f0371d65724ef7ef0e148b254cf5c32bde9546e4ceaacb179",
+    "machine": "0x8664",
+    "base": 5368709120,
+    "tls_rva": 8192,
+    "callback_rva": 4096,
+    "entry_rva": 4116
+  },
+  "loader_sha": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "prefix": "/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-tls-verifier-o8qf0zw7/prefix",
+  "dll_sha": {
+    "ntdll": "5ff1edcfa5d2d1b4d43d1cc0286c3d877949cd452bb8f4ff6920d9807b0a151b",
+    "kernelbase": "a09f5f50892e7a672b79e2df9756ce090f3a1e43c77d401b16c8f1a1bc512e26",
+    "kernel32": "fef9dd38c51f39d46c55997ecbe4363d04529727798ceef388ef530da9644256",
+    "apisetschema": "678533718e811293367b8d82374d7dee3673cdf25f179e06d0152011425d0d19",
+    "xtajit64": "c152314f03047cd2ba332d971f588ddd1d8ce97eb0f55cac6a0bdaff80a7d747"
+  },
+  "sidecar_sha": "2f6a7141581d49a4431b31b853a353295a6e2ea7512b2ac625249e767cb69a3c",
+  "dispatch_rvas": [
+    4096
+  ],
+  "host": null,
+  "sample_errors": [],
+  "input": "b84febeecbd60ecd",
+  "expected": "",
+  "output": "",
+  "exit": 87,
+  "diagnostics": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=0000000140001000 guestSP=000001000041F500 LR=00006FFFFFA4975C primary=0000000140000000",
+    "[throttle-gate2] not frozen mapped fixture entry",
+    "0024:err:xtajit:ec_run Throttle fixture dispatch stopped, status 0xffffffff"
+  ]
+}

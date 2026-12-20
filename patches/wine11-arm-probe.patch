@@ -1,0 +1,56 @@
+--- a/dlls/ntdll/unix/loader.c
++++ b/dlls/ntdll/unix/loader.c
+@@ -2210,8 +2210,45 @@
+ 
+     loader_exec( new_argv, machine );
+     fatal_error( "could not exec the wine loader\n" );
++}
++
++/* Throttle build-tree probe only. No guest-supplied pointers or module paths. */
++typedef unsigned long long probe_word;
++typedef probe_word (*probe_callback)(probe_word, probe_word, probe_word, probe_word);
++static probe_word probe_trace[10];
++static unsigned int probe_count;
++
++static probe_word probe_clock( probe_word a, probe_word b, probe_word c, probe_word d )
++{
++    LARGE_INTEGER now;
++    probe_word *row;
++    if (probe_count >= 8192 || NtQuerySystemTime( &now )) exit(1);
++    row = probe_trace + 5 * (probe_count++ % 2);
++    row[0] = a;
++    row[1] = b;
++    row[2] = c;
++    row[3] = d;
++    row[4] = now.QuadPart;
++    return row[4];
+ }
+ 
++static int run_throttle_probe(void)
++{
++    int (*probe)(probe_callback, const probe_word *);
++    char *path;
++    void *lib;
++    if (!build_dir) return 1;
++    path = build_path( build_dir, "loader/throttle-probe.dylib" );
++    lib = dlopen( path, RTLD_NOW | RTLD_LOCAL );
++    free( path );
++    if (!lib || !(probe = dlsym( lib, "throttle_wine_probe" )))
++    {
++        fprintf( stderr, "Cannot load Throttle probe: %s\n", dlerror() );
++        return 1;
++    }
++    return probe( probe_clock, probe_trace ) || probe_count != 8192;
++}
++
+ /***********************************************************************
+  *           check_command_line
+  *
+@@ -2260,6 +2297,7 @@
+         printf( "%s\n", usage );
+         exit(0);
+     }
++    if (argc == 2 && !strcmp( argv[1], "--throttle-probe" )) exit( run_throttle_probe() );
+     if (!strcmp( argv[1], "--version" ))
+     {
+         printf( "%s\n", wine_build );

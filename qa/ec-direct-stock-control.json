@@ -1,0 +1,15 @@
+{
+  "mode": "no-module",
+  "oracle_pass": true,
+  "loader": "~/Documents/Codex/2026-12-19/create-me-a-high-performance-translation/.runtime/armwine/pe-2556c42d2a249bd3/build/loader/wine",
+  "loader_sha256": "cca512269096dfe0fc22e1067a21c23cc62800b921d3f9f713ea0b712066ee2b",
+  "loader_arch": "arm64",
+  "prefix": "/private/var/folders/3r/yyds8k9974v90v8rnk649jrr0000gq/T/throttle-stock-independent-utf6pt3x/prefix",
+  "fixture_sha256": "4eb49bce4c89a75aa25beadba3b15ba51e0f0cd218eb3b9758789d2dcdc36951",
+  "input_hex": "0a57b901db807fbd",
+  "expected_hex": "76f2446b706f11b5",
+  "observed_hex": "",
+  "exit": 1,
+  "stderr": "wine: failed to start L\"C:\\\\windows\\\\system32\\\\wineboot.exe\": c0000135\n0024:err:environ:run_wineboot failed to start wineboot c0000135\n0024:err:virtual:map_image_into_view failed to set 60000020 protection on L\"\\\\??\\\\Z:\\\\Users\\\\dzkshome\\\\Documents\\\\Codex\\\\2026-12-19\\\\create-me-a-high-performance-translation\\\\.runtime\\\\cpu\\\\x64-standard.exe\" section .text, noexec filesystem?\n0024:err:virtual:try_map_free_area mmap() error Cannot allocate memory, range 0x100000000-0x100100000, unix_prot 0x3.\n0024:err:virtual:try_map_free_area mmap() error Cannot allocate memory, range 0x100000000-0x100100000, unix_prot 0x3.\nwine: failed to load ~/Documents/Codex/2026-12-19/create-me-a-high-performance-translation/.runtime/armwine/pe-2556c42d2a249bd3/build/dlls/ntdll/aarch64-windows/ntdll.dll error c00000bb\n",
+  "scope": "Functional I/O control only. Match PID and confirm translator execution independently."
+}

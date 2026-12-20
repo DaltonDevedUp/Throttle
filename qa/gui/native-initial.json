@@ -1,0 +1,15 @@
+{
+  "native_child": null,
+  "loader_arch": "arm64",
+  "fixture_sha256": "bd00996d221f5d65a94c73bd1d5e728f9546ac31b291738218d4c3f9f55c52f5",
+  "pid": 23588,
+  "exit": 87,
+  "entered_gui": true,
+  "output": null,
+  "passed": false,
+  "events": [
+    "0024:err:environ:run_wineboot failed to start wineboot c0000135",
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=000000014000124B guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000",
+    "0024:err:xtajit:ec_run Throttle fixture dispatch stopped, status 0xc00000bb"
+  ]
+}

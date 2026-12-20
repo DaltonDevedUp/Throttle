@@ -1,0 +1,5 @@
+{
+  "executable": "chocolate-doom.exe",
+  "sdlRenderer": "direct3d",
+  "arguments": ["-iwad", "freedoom-0.13.0/freedoom2.wad", "-window", "-width", "960", "-height", "720", "-nograbmouse"]
+}

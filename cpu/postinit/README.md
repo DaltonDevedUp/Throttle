@@ -1,0 +1,9 @@
+# Post-initialization Win32 → Throttle CPU bridge
+
+Run `make cpu-postinit` from the Throttle checkout on the M4. It uses only the private ARM64 Wine 11 fixture runtime (`scripts/arm-pe.sh`), not installed CrossOver, stock Wine or a game prefix. On a new checkout, that prerequisite builds Wine and the MinGW tools are needed to create the x64 fixture. The first build may download the pinned Wine/toolchain archives. The check is normal user-mode; it does not attach a debugger or modify another process.
+
+The rebuilt ARM64 Windows console executable calls LoadLibraryW after its entry starts, looks up its paired Wine unixlib with Wine 11's MemoryWineUnixFuncs, and dispatches one fixed operation to that module. Only that operation's four integer inputs enter the native module. The module uses the project's Translator to compile and execute the original x64 motion workload; it contains no native result fallback. The optional C++ fixture header comes from the separately linked x64 Windows oracle. macOS checks the output against a closed-form formula and inspects the same live PID independently. The Windows-facing fixture uses the staged runtime's private x28 TEB convention and 64-KiB image alignment.
+
+`qa/postinit-host-evidence.json` records the recent verification, including the hosted process architecture, loaded unixlib and challenge results. Negative controls separately disable the PE test module and omit just its matching Mach-O unixlib. Either must fail without replying. Wine may write a missing wineboot.exe diagnostic to stderr because this intentionally minimal test prefix does not install Windows services; stdout must still match exactly and the normal exit is 73.
+
+This is not an automatically translated AMD64 PE image, the complete Windows x64 ABI, or production game support. It does not alter the normal Throttle launcher. See the project’s CPU-MILESTONES.md for the remaining integration gates.

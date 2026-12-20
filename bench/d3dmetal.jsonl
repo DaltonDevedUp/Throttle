@@ -1,0 +1,5 @@
+{"probe":"clear-readback-v1","samples":1000,"p50_ms":0.342900,"p99_ms":1.619500}
+{"probe":"clear-readback-v1","samples":1000,"p50_ms":0.335200,"p99_ms":1.641500}
+{"probe":"clear-readback-v1","samples":1000,"p50_ms":0.335500,"p99_ms":1.665700}
+{"probe":"clear-readback-v1","samples":1000,"p50_ms":0.335600,"p99_ms":1.647400}
+{"probe":"clear-readback-v1","samples":1000,"p50_ms":0.335500,"p99_ms":1.643700}

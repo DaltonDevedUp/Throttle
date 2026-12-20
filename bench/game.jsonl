@@ -1,0 +1,8 @@
+{"runtime": "Throttle", "pair": 0, "ticks": 2664, "realtics": 114, "fps": 817.894714, "exit": 255}
+{"runtime": "CrossOver", "pair": 0, "ticks": 2664, "realtics": 105, "fps": 888.0, "exit": 255}
+{"runtime": "CrossOver", "pair": 1, "ticks": 2664, "realtics": 104, "fps": 896.538452, "exit": 255}
+{"runtime": "Throttle", "pair": 1, "ticks": 2664, "realtics": 104, "fps": 896.538452, "exit": 255}
+{"runtime": "Throttle", "pair": 2, "ticks": 2664, "realtics": 104, "fps": 896.538452, "exit": 255}
+{"runtime": "CrossOver", "pair": 2, "ticks": 2664, "realtics": 102, "fps": 914.117676, "exit": 255}
+{"runtime": "CrossOver", "pair": 3, "ticks": 2664, "realtics": 102, "fps": 914.117676, "exit": 255}
+{"runtime": "Throttle", "pair": 3, "ticks": 2664, "realtics": 101, "fps": 923.168335, "exit": 255}
