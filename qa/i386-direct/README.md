@@ -23,7 +23,12 @@ third-party application or Steam client is used.
 - **First simulation callback**: a different diagnostic can report its observed
   i386 context before any instruction executes. Requires that marker and exit
   95. A native-side guard failure is recorded as a failure, not success.
-- **Actual guest execution**: none of these diagnostics can establish this.
+- **Bounded guest loader instructions**: the step probe runs eight shared-decoder
+  operations after an explicitly handled operand-size NOP. QA reads the raw
+  guest ntdll PE .text bytes by mapping-derived RVA and verifies EIP and register
+  transitions, including ESI from the initial stack argument. It stops at the
+  first loader CALL with diagnostic exit 97.
+- **Application guest execution**: none of these diagnostics establishes this.
   The fixture's i386 entry at 0x00401000 computes 37+36 and calls its actual
   ntdll!NtTerminateProcess import. A future normal WoW64 translator must show
   guest entry, genuine guest syscall dispatch and exit 73. Neither a native

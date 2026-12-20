@@ -46,6 +46,9 @@ EXP LONG BTCpuSetContext(HANDLE thread,HANDLE process,void *unused,WOW64_CONTEXT
     return s;
 }
 EXP LONG BTCpuResetToConsistentState(EXCEPTION_POINTERS *p) {bad("unexpected-native-exception",(LONG)p->ExceptionRecord->ExceptionCode);return 0;}
+#ifdef LOADER_STEP
+#include "loader-step.inc"
+#endif
 EXP void BTCpuSimulate(void) {
     USHORT machine=0; void *area=0;
     LONG s=RtlWow64GetCurrentCpuArea(&machine,&area,0);
@@ -53,6 +56,9 @@ EXP void BTCpuSimulate(void) {
     const WOW64_CONTEXT *c=(const WOW64_CONTEXT *)area;
     DbgPrint("THROTTLE_WOW32_FIRST:BTCpuSimulate machine=%04x context=%p eip=%08lx esp=%08lx (no instruction executed)\n",
              machine,area,c->Eip,c->Esp);
+#ifdef LOADER_STEP
+    step_loader((WOW64_CONTEXT *)c);
+#endif
     stop(95);
 }
 BOOL WINAPI loader_entry(HINSTANCE h,DWORD reason,void *unused){return TRUE;}

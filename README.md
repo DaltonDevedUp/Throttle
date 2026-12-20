@@ -39,7 +39,7 @@ Wine supplies the Windows APIs on both paths. The CPU backend handles guest inst
 
 Next for x64: generalize startup callback execution across independently built programs. VS Code still does not start on the native path.
 
-**32-bit Windows track:** Two [owned i386 executables](cpu/i386-fixture/README.md) now pass in a small native ARM64 host with file-operation shims. An [isolated normal Wine launch](qa/i386-direct/README.md) also reached the native CPU module with the real 32-bit startup context. It has not executed 32-bit startup instructions on that path; Windows Steam does not run on our native backend yet. Graphics compatibility and near-native frame times are separate milestones.
+**32-bit Windows track:** Two [owned i386 executables](cpu/i386-fixture/README.md) now pass in a small native ARM64 host with file-operation shims. An [isolated normal Wine launch](qa/i386-direct/README.md) also reached the native CPU module with the real 32-bit startup context. A bounded diagnostic executed the first nine instructions in Wine’s 32-bit startup thunk, then stopped before application initialization. Windows Steam does not run on our native backend yet. Graphics compatibility and near-native frame times are separate milestones.
 
 ## Start from source
 

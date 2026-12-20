@@ -1,5 +1,5 @@
 {
-  "scope": "Ordinary Wine launch and real CPU-module callbacks; i386 instruction execution not verified. Native control executed only ARM64 code.",
+  "scope": "Ordinary Wine launch, real CPU-module callbacks and bounded i386 system-loader prologue. No i386 application entry or application exit was verified.",
   "cases": [
     {
       "mode": "native",
@@ -90,6 +90,41 @@
         "eip": "7bddde60",
         "esp": "0060fd10",
         "instructions_executed": 0
+      }
+    },
+    {
+      "mode": "step",
+      "runtime_sha256": {
+        "loader/wine": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+        "server/wineserver": "157c5f10725fb583b436b615a02c103c520bf92c7bcbe2b6397b49c9eadea04d",
+        "dlls/ntdll/ntdll.so": "c73dee4b27e36c89efe0989eb6041d1d68161dfa16d606702f2453183ba467b2"
+      },
+      "module_sha256": "fd9996201188ffb32fe0bcede9989699a1bfbe21b50b739fc6ba95a924fd8260",
+      "sha256": "f54b6889765fc5726decd1111967257e26ef38c96ebd376120d1ba92fcec6e3e",
+      "kernel_process_cputypes": [
+        "0x100000c"
+      ],
+      "exit": 97,
+      "mapped_command_guest": true,
+      "loaded_wow64_ntdll": true,
+      "check_passed": true,
+      "guest_execution_proven": true,
+      "app_entry_proven": false,
+      "guest_exit_proven": false,
+      "startup_instruction_receipt": {
+        "ntdll_sha256": "50c5d88be395f7594e0e4a10882988690c20ae95dafe532e2e16e3e6bfa6b4ba",
+        "guest_mapping": "0x7bd90000",
+        "startup_rva": "0x4de60",
+        "source_bytes": "66905589e55683ec188b75088d86b000000089442404893424e8",
+        "core_steps": 8,
+        "explicit_nop": 1,
+        "initial_eip": "0x7bddde60",
+        "final_eip": "0x7bddde79",
+        "final_esp": "0x60fcf0",
+        "final_ebp": "0x60fd0c",
+        "final_esi": "0x60fd24",
+        "final_eax": "0x60fdd4",
+        "next_opcode": "e8"
       }
     }
   ]
