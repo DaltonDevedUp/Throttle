@@ -61,3 +61,11 @@ The native GUI diagnostic first failed on missing USER32 in its minimal prefix. 
 On the M4, the unchanged project-owned Windows x64 editor ran in Throttle's experimental ARM64 Wine runtime without Rosetta. The bounded interpreter executed its guest code, verified 25 real Wine imports, received a real WM_PAINT callback through Wine and the macOS driver, edited the Win32 control, and saved. Two independent runs observed a live native ARM64 editor process, exit 0, and the exact 21 bytes `Throttle editor ready` via macOS file readback.
 
 [Reproduction and scope](cpu/gui-fixture/NATIVE-BRIDGE.md), [first QA receipt](qa/gui/ft-x64.json), [repeat QA receipt](qa/gui/ft-x64-repeat.json). The shipped app and working Rosetta setup remain unchanged. This is one small editor running on the interpreter, not a GUI JIT performance claim, coverage of arbitrary Win32 callbacks, or a pass for VS Code or games.
+
+### Second native GUI fixture passed
+
+The separate [Palette fixture](cpu/gui-fixture-v2/README.md) is a conventional MinGW x64 PE with a different entry point, callback layout, and import set from the editor. The experimental bridge now derives both pinned fixtures’ entry/callback bounds and IAT layout from the PE metadata. It verifies the mapped code/data and Wine import targets before dispatch. No guest RVAs specific to Palette are handwritten into the bridge.
+
+Two fresh runs and one independent rebuild/run observed a named live ARM64 child, the expected window title at the macOS driver, a real paint callback, 22 verified Wine imports, exit zero, and exact 12-byte host readback of `palette:blue`. The same binary previously failed on the old bridge without paint or output; stock and emulation-off controls also produced no result. The editor and ordered thread-local-storage callback regression still pass. The GUI interpreter is inside the PE bridge, not dependent on the optional Unix sidecar.
+
+[Evidence and local reproduction](qa/gui-v2/README.md) · [Run A](qa/gui-v2/palette-a.json) · [Run B](qa/gui-v2/palette-b.json) · [Fresh rebuild](qa/gui-v2/palette-rebuilt.json). This is two owned hash-pinned GUI fixtures, not arbitrary Win32 executables, a visual pixel or physical input test, a GUI JIT, or a performance pass. The installed Throttle app and baseline runtime remain unchanged.

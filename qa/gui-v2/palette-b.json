@@ -1,0 +1,34 @@
+{
+  "case": "palette",
+  "mode": "positive",
+  "passed": true,
+  "exit": 0,
+  "native_child": {
+    "pid": 37868,
+    "parent": 37863,
+    "process": "palette.exe",
+    "cpu_type": "0x100000c",
+    "method": "ps + sysctl.proc_cputype"
+  },
+  "fixture_sha256": "b951c44e087904fb38fde37003c83de28692f00b8e530c889d4a821fabaad24f",
+  "pe_machine": "AMD64",
+  "entry_rva": 4557,
+  "dispatch_rvas": [
+    4557
+  ],
+  "macdrv_title": true,
+  "paint": true,
+  "exit_trace": true,
+  "expected": "70616c657474653a626c7565",
+  "output": "70616c657474653a626c7565",
+  "prefix_fresh": true,
+  "xtajit_sha256": "e7aa3eda01557740112608a3eb2990182ac7d888cae90d870b45520829e239aa",
+  "sidecar_sha256": "1a8985b2c53193f6d54b6687f00494329978efbe50eab5fdd9a40795a9d6a10f",
+  "events": [
+    "0024:err:xtajit:ec_run Throttle ExitToX64 x9=00000001400011CD guestSP=000001000041FFB0 LR=00006FFFFF591BCC primary=0000000140000000",
+    "0024:err:xtajit:gui_try_entry Throttle GUI owned x64 palette entered via native ARM64EC; 22 Wine imports verified",
+    "0024:trace:macdrv:macdrv_SetWindowText 0x10058, L\"Throttle | palette test\"",
+    "0024:err:xtajit:gui_proc Throttle GUI real WM_PAINT dispatch",
+    "0024:err:xtajit:gui_call Throttle GUI real ExitProcess(0), native calls=38 paints=1"
+  ]
+}

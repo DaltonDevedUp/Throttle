@@ -1,0 +1,20 @@
+{
+  "case": "palette",
+  "mode": "off",
+  "passed": true,
+  "exit": 53,
+  "native_child": null,
+  "fixture_sha256": "b951c44e087904fb38fde37003c83de28692f00b8e530c889d4a821fabaad24f",
+  "pe_machine": "AMD64",
+  "entry_rva": 4557,
+  "dispatch_rvas": [],
+  "macdrv_title": false,
+  "paint": false,
+  "exit_trace": false,
+  "expected": "70616c657474653a626c7565",
+  "output": null,
+  "prefix_fresh": true,
+  "xtajit_sha256": "e7aa3eda01557740112608a3eb2990182ac7d888cae90d870b45520829e239aa",
+  "sidecar_sha256": "1a8985b2c53193f6d54b6687f00494329978efbe50eab5fdd9a40795a9d6a10f",
+  "events": []
+}

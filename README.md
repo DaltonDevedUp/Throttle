@@ -4,7 +4,9 @@
 
 **A Windows x64 launcher for Apple silicon, and a lab for building a native CPU translator.** These are two separate execution paths. The regular launcher runs trusted Windows programs through Wine and Rosetta, with DXMT for Direct3D 11. The experimental path translates or interprets a small set of x64 programs on ARM64 without Rosetta.
 
-The clearest native result so far is a tiny Windows editor. Its x64 code opened a Win32 window, handled a paint message, changed the text and saved it. On two runs, macOS independently identified the live process as ARM64 and read back exactly `Throttle editor ready`. [How the bridge works](cpu/gui-fixture/NATIVE-BRIDGE.md) · [First run](qa/gui/ft-x64.json) · [Repeat run](qa/gui/ft-x64-repeat.json)
+The native backend now runs two small, project-owned Windows x64 GUI apps without Rosetta. The first is a tiny Windows editor. Its x64 code opened a Win32 window, handled a paint message, changed the text and saved it. On two runs, macOS independently identified the live process as ARM64 and read back exactly `Throttle editor ready`. [How the bridge works](cpu/gui-fixture/NATIVE-BRIDGE.md) · [First run](qa/gui/ft-x64.json) · [Repeat run](qa/gui/ft-x64-repeat.json)
+
+The second app, [Palette](cpu/gui-fixture-v2/README.md), exercised a different GUI entry point, a paint callback and a Win32 timer, then wrote the exact expected 12 bytes. macOS identified it as an ARM64 process in [two separate runs](qa/gui-v2/README.md) and on a [fresh bridge rebuild](qa/gui-v2/palette-rebuilt.json).
 
 ## Development snapshots
 
@@ -17,6 +19,7 @@ The clearest native result so far is a tiny Windows editor. Its x64 code opened 
 | Workload | Execution path | Observed result |
 | --- | --- | --- |
 | [Small Win32 editor](cpu/gui-fixture/NATIVE-BRIDGE.md) | Native ARM64 Wine + bounded interpreter | Painted, edited and saved using 25 verified Wine imports. This is not a GUI JIT speed test. |
+| [Palette swatch](cpu/gui-fixture-v2/README.md) | Native ARM64 Wine + same bounded interpreter | Verified 22 Wine imports, native window and paint callbacks, and exact host file readback. |
 | [Console and startup fixtures](CPU-MILESTONES.md) | Experimental native CPU path | Executed project-owned x64 fixtures, including two ordered startup callbacks before the program entry point. Arbitrary executables and image layouts are not supported. |
 | [Windows VS Code](VS-CODE-TEST.md) | Regular launcher, Rosetta, software rendering | An edit and save were verified from macOS. Visible rendering was **not** independently verified. On the native translator, the first startup callback still stops before the editor opens. |
 | [Freedoom / Chocolate Doom](bench/game.jsonl) | Regular launcher, Rosetta | Completed the Windows timedemo. The default path uses CPU rendering with SDL Direct3D 9 presentation, not a modern D3D11 game engine. |
@@ -34,7 +37,7 @@ CPU experiment  Windows x64 -> ARM64 Wine loader -> Throttle CPU backend
 
 Wine supplies the Windows APIs on both paths. The CPU backend handles guest instructions and transfers control across the x64/ARM64 boundary. The small editor test covers both directions: the editor calls Wine to create its window, and Wine calls back into the editor to handle window messages. See [the loader bridge](cpu/arm64ec/BRIDGE.md) for the entry point and [the GUI test gate](qa/gui/README.md) for exactly what counts as a pass.
 
-Next: run a second independently built GUI app without fixture-specific dispatch, then extend startup coverage for VS Code. Graphics compatibility and near-native frame times are separate milestones.
+Next: generalize startup callback execution across independently built x64 programs and extend the compatible instruction and API surface. VS Code still does not start on the native path. Graphics compatibility and near-native frame times are separate milestones.
 
 ## Start from source
 

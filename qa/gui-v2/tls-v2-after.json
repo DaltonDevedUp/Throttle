@@ -1,0 +1,47 @@
+{
+  "mode": "positive",
+  "pass_test": true,
+  "fixture": {
+    "sha256": "ba5673b6a282f91c5f82c3a60b45ed7e588b4329c31f1f19c751ad0144bab509",
+    "machine": "0x8664",
+    "base": 5368709120,
+    "tls_rva": 16384,
+    "callback_rvas": [
+      8192,
+      8212
+    ],
+    "entry_rva": 8243
+  },
+  "loader_sha": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+  "dll_sha": {
+    "ntdll": "5ff1edcfa5d2d1b4d43d1cc0286c3d877949cd452bb8f4ff6920d9807b0a151b",
+    "kernelbase": "a09f5f50892e7a672b79e2df9756ce090f3a1e43c77d401b16c8f1a1bc512e26",
+    "kernel32": "fef9dd38c51f39d46c55997ecbe4363d04529727798ceef388ef530da9644256",
+    "apisetschema": "678533718e811293367b8d82374d7dee3673cdf25f179e06d0152011425d0d19",
+    "xtajit64": "e7aa3eda01557740112608a3eb2990182ac7d888cae90d870b45520829e239aa"
+  },
+  "sidecar_sha": "1a8985b2c53193f6d54b6687f00494329978efbe50eab5fdd9a40795a9d6a10f",
+  "dispatch_rvas": [
+    8192,
+    8212,
+    8243
+  ],
+  "callback_returns": [
+    [
+      1,
+      11
+    ],
+    [
+      1,
+      23
+    ]
+  ],
+  "input": "b6f2c624e70864dd",
+  "expected": "36993545581a69d3",
+  "output": "36993545581a69d3",
+  "exit": 73,
+  "host": {
+    "code_type": "ARM64",
+    "target_type": "live task"
+  }
+}
