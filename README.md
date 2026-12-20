@@ -37,7 +37,9 @@ CPU experiment  Windows x64 -> ARM64 Wine loader -> Throttle CPU backend
 
 Wine supplies the Windows APIs on both paths. The CPU backend handles guest instructions and transfers control across the x64/ARM64 boundary. The small editor test covers both directions: the editor calls Wine to create its window, and Wine calls back into the editor to handle window messages. See [the loader bridge](cpu/arm64ec/BRIDGE.md) for the entry point and [the GUI test gate](qa/gui/README.md) for exactly what counts as a pass.
 
-Next: generalize startup callback execution across independently built x64 programs and extend the compatible instruction and API surface. VS Code still does not start on the native path. Graphics compatibility and near-native frame times are separate milestones.
+Next for x64: generalize startup callback execution across independently built programs. VS Code still does not start on the native path.
+
+**32-bit Windows track:** Two [owned i386 executables](cpu/i386-fixture/README.md) now pass in a small native ARM64 host with file-operation shims. [Normal Wine/WoW64 launch](cpu/i386-bridge/WINE-NEXT.md) is the next gate; Windows Steam is not running on our native backend. Graphics compatibility and near-native frame times are separate milestones.
 
 ## Start from source
 
