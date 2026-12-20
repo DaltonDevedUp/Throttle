@@ -1,4 +1,6 @@
-# ![Throttle](docs/images/throttle-title.svg)
+# Throttle
+
+![Throttle in Broadway ASCII lettering](docs/images/throttle-broadway.png)
 
 [View the ASCII art as text](docs/images/throttle-ascii.txt)
 
