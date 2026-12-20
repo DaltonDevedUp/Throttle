@@ -1,6 +1,6 @@
 # Throttle
 
-![Throttle in Broadway ASCII lettering](docs/images/throttle-broadway.png)
+![Throttle in Broadway ASCII lettering](docs/images/throttle-broadway-clean.png)
 
 [View the ASCII art as text](docs/images/throttle-ascii.txt)
 
