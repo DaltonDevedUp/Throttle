@@ -79,3 +79,11 @@ The host currently supplies five Win32-style import shims backed by local file o
 ### Hosted i386 with real Win32 calls
 
 The native ARM64 Wine loader now runs a small **ARM64 Windows host** that embeds the pinned i386 guest image. The shared interpreter executes the 32-bit instructions; the host dispatches five imports to real Wine Win32 APIs. Both PE32 fixtures passed three exact file cases and one missing-input control each. See the [Wine-hosted evidence](qa/i386/wine-host-receipt.json) and [test command](cpu/i386-bridge/wine-test.sh). Wine still launches the ARM64 host rather than the i386 guest directly: this does not close the [normal WoW64 gate](cpu/i386-bridge/WINE-NEXT.md) or run Steam.
+
+### Direct i386 startup reaches the translator
+
+An [isolated ARM64 Wine + WoW64 build](cpu/i386-runtime/build.py) now takes the owned, unchanged i386 PE32 directly as Wine's executable argument. In the pinned Darwin runtime, an i386 mapping at the executable's preferred guest address lives inside a separate host address window. The isolated server fix compares that exact mapping correctly and still reports other address mismatches.
+
+The native control returned expected bytes and exit 73. A launch without the CPU module failed at missing `xtajit.dll`; with the module, Wine reached genuine `BTCpuProcessInit`. A second diagnostic independently reached `BTCpuSimulate` and read Wine's actual i386 startup context before any guest instruction. macOS identified all four live processes as ARM64. [Verification commands and scope](qa/i386-direct/README.md) · [Normalized receipts](qa/i386-direct/receipt.json).
+
+This is a **loader-to-translator handoff**. It is not execution of i386 startup instructions or of the executable's entry point and is not a Steam pass. The next gate executes the real i386 system loader and validates the owned executable's distinctive exit through normal WoW64 syscall dispatch.

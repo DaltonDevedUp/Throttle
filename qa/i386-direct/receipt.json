@@ -1,0 +1,96 @@
+{
+  "scope": "Ordinary Wine launch and real CPU-module callbacks; i386 instruction execution not verified. Native control executed only ARM64 code.",
+  "cases": [
+    {
+      "mode": "native",
+      "runtime_sha256": {
+        "loader/wine": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+        "server/wineserver": "157c5f10725fb583b436b615a02c103c520bf92c7bcbe2b6397b49c9eadea04d",
+        "dlls/ntdll/ntdll.so": "c73dee4b27e36c89efe0989eb6041d1d68161dfa16d606702f2453183ba467b2"
+      },
+      "module_sha256": null,
+      "sha256": "455f9c5f4c2c68e2c9cb794edb5eebbe9f565198a28d1b63f87d09f8f2bf9a4f",
+      "kernel_process_cputypes": [
+        "0x100000c"
+      ],
+      "exit": 73,
+      "stdout": "160c2f3077e5732e",
+      "mapped_command_guest": true,
+      "loaded_wow64_ntdll": false,
+      "first_context_marker": false,
+      "module_init_marker": false,
+      "check_passed": true,
+      "guest_execution_proven": false
+    },
+    {
+      "mode": "missing",
+      "runtime_sha256": {
+        "loader/wine": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+        "server/wineserver": "157c5f10725fb583b436b615a02c103c520bf92c7bcbe2b6397b49c9eadea04d",
+        "dlls/ntdll/ntdll.so": "c73dee4b27e36c89efe0989eb6041d1d68161dfa16d606702f2453183ba467b2"
+      },
+      "module_sha256": null,
+      "sha256": "f54b6889765fc5726decd1111967257e26ef38c96ebd376120d1ba92fcec6e3e",
+      "kernel_process_cputypes": [
+        "0x100000c"
+      ],
+      "exit": 53,
+      "stdout": "",
+      "mapped_command_guest": true,
+      "loaded_wow64_ntdll": true,
+      "first_context_marker": false,
+      "module_init_marker": false,
+      "check_passed": true,
+      "guest_execution_proven": false,
+      "negative_control": "Private prefix without xtajit.dll produced explicit missing-module diagnostic."
+    },
+    {
+      "mode": "probe",
+      "runtime_sha256": {
+        "loader/wine": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+        "server/wineserver": "157c5f10725fb583b436b615a02c103c520bf92c7bcbe2b6397b49c9eadea04d",
+        "dlls/ntdll/ntdll.so": "c73dee4b27e36c89efe0989eb6041d1d68161dfa16d606702f2453183ba467b2"
+      },
+      "module_sha256": "bb7afbf5bf27908a89d63e87b3be5e467ef4f49e33554036a3f8d93780139c17",
+      "sha256": "f54b6889765fc5726decd1111967257e26ef38c96ebd376120d1ba92fcec6e3e",
+      "kernel_process_cputypes": [
+        "0x100000c"
+      ],
+      "exit": 93,
+      "stdout": "",
+      "mapped_command_guest": true,
+      "loaded_wow64_ntdll": true,
+      "first_context_marker": false,
+      "module_init_marker": true,
+      "check_passed": true,
+      "guest_execution_proven": false
+    },
+    {
+      "mode": "first",
+      "runtime_sha256": {
+        "loader/wine": "a2d3f8e80165280bb87919bb35b24d10a4521e4aef7392ff7782d942bc30cb09",
+        "server/wineserver": "157c5f10725fb583b436b615a02c103c520bf92c7bcbe2b6397b49c9eadea04d",
+        "dlls/ntdll/ntdll.so": "c73dee4b27e36c89efe0989eb6041d1d68161dfa16d606702f2453183ba467b2"
+      },
+      "module_sha256": "225ac235bf1a80a476b0b4d9a9244d9579ea3eb46c15f70f5926072b08477483",
+      "sha256": "f54b6889765fc5726decd1111967257e26ef38c96ebd376120d1ba92fcec6e3e",
+      "kernel_process_cputypes": [
+        "0x100000c"
+      ],
+      "exit": 95,
+      "stdout": "",
+      "mapped_command_guest": true,
+      "loaded_wow64_ntdll": true,
+      "first_context_marker": true,
+      "module_init_marker": false,
+      "check_passed": true,
+      "guest_execution_proven": false,
+      "initial_i386_context": {
+        "machine": "014c",
+        "eip": "7bddde60",
+        "esp": "0060fd10",
+        "instructions_executed": 0
+      }
+    }
+  ]
+}
