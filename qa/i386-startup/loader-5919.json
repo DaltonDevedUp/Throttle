@@ -1,0 +1,79 @@
+{
+  "service_returns": [
+    {
+      "backing": {
+        "region": 65536,
+        "state": "0x2000",
+        "protect": "0x0"
+      },
+      "n": 420,
+      "service": "NtAllocateVirtualMemory",
+      "base": "0x110000",
+      "size": 65536,
+      "type": "0x2000",
+      "returned_via_guest_ret24": true
+    },
+    {
+      "backing": {
+        "region": 65536,
+        "state": "0x1000",
+        "protect": "0x4"
+      },
+      "n": 435,
+      "service": "NtAllocateVirtualMemory",
+      "base": "0x110000",
+      "size": 65536,
+      "type": "0x1000",
+      "returned_via_guest_ret24": true
+    },
+    {
+      "backing": {
+        "region": 24576,
+        "state": "0x1000",
+        "protect": "0x4"
+      },
+      "n": 1979,
+      "service": "NtAllocateVirtualMemory",
+      "base": "0x280000",
+      "size": 24576,
+      "type": "0x1000",
+      "returned_via_guest_ret24": true
+    }
+  ],
+  "gateway": {},
+  "stop_kind": "unsupported",
+  "stop_ip": "0x7bdde6f1",
+  "completed": 5919,
+  "call_rva": "0x4de79",
+  "bytes": "e832d5fdff",
+  "callee_rva": "0x2b3b0",
+  "return_address": "0x7bddde7e",
+  "stack_after": "0x60fcec",
+  "last_state": [
+    5919,
+    2078140145,
+    6355784,
+    6355792,
+    1115272,
+    1115264,
+    518,
+    105
+  ],
+  "states": 5920,
+  "native_cputypes": [
+    "0x100000c"
+  ],
+  "fixture_sha256": "f54b6889765fc5726decd1111967257e26ef38c96ebd376120d1ba92fcec6e3e",
+  "ntdll_sha256": "50c5d88be395f7594e0e4a10882988690c20ae95dafe532e2e16e3e6bfa6b4ba",
+  "module_sha256": "fb84980563c873ff0f2643ff80e5e1a7657ce50cc12e1e2a838a4b77bde37d9c",
+  "exit": 98,
+  "app_entry_proven": false,
+  "guest_syscall_exit_proven": false,
+  "remaining_instruction": {
+    "module": "Wine i386 ntdll",
+    "rva": "0x4e6f1",
+    "bytes": "69d201010101",
+    "operation": "IMUL EDX,EDX,0x01010101",
+    "context": "guest memset"
+  }
+}

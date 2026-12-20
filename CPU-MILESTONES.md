@@ -87,3 +87,10 @@ An [isolated ARM64 Wine + WoW64 build](cpu/i386-runtime/build.py) now takes the 
 The native control returned expected bytes and exit 73. A launch without the CPU module failed at missing `xtajit.dll`; with the module, Wine reached genuine `BTCpuProcessInit`. A second diagnostic independently reached `BTCpuSimulate` and read Wine's actual i386 startup context before any guest instruction. macOS identified all four live processes as ARM64. [Verification commands and scope](qa/i386-direct/README.md) · [Normalized receipts](qa/i386-direct/receipt.json).
 
 A third diagnostic advances through nine actual i386 instructions in Wine’s `LdrInitializeThunk` prologue, using the shared decoder for eight instructions and explicit NOP handling for one. Independent QA checks the pinned loader bytes, instruction pointers, stack and frame pointers, and data-register transitions. It deliberately stops before the first `CALL loader_init` with exit 97. It has not reached the i386 application's entry point or exercised a guest syscall. Steam does not start on this path.
+
+
+### Native i386 loader calls through Wine
+
+In the guarded diagnostic, the exact owned PE32 entered Wine's normal i386 loader, executed 5,919 genuine guest instructions on a live ARM64 macOS process, and resumed guest code after three real `NtAllocateVirtualMemory` calls. The first two reserved and committed the same private 64 KiB heap region; the third committed a separate 24 KiB private region. Host queries validated real read/write backing, and QA verified the actual guest `RET 24` after each return. No executable allocation, fallback, or fabricated syscall result was used.
+
+[Normalized run receipt](qa/i386-startup/loader-5919.json) · [Independent checker and test limits](qa/i386-startup/README.md). The current instruction boundary is `IMUL` inside the guest Wine `memset` routine, before the application's entry point. This is still an isolated startup diagnostic, not a Steam test or an i386 application exit.
