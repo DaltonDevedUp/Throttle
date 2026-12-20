@@ -1,10 +1,6 @@
-# Throttle
+# ![Throttle](docs/images/throttle-title.svg)
 
-```text
-       ____________________
-  ____/  T H R O T T L E  />>
- /_______________________/
-```
+[View the ASCII art as text](docs/images/throttle-ascii.txt)
 
 **A Windows x64 launcher for Apple silicon, and a lab for building a native CPU translator.** These are two separate execution paths. The regular launcher runs trusted Windows programs through Wine and Rosetta, with DXMT for Direct3D 11. The experimental path translates or interprets a small set of x64 programs on ARM64 without Rosetta.
 
